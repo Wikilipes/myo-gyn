@@ -1,5 +1,5 @@
 // Myo Gym, service worker (cache para uso offline)
-const CACHE = 'myo-gym-ddbb8b2119';
+const CACHE = 'myo-gym-07deb72ef0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
 self.addEventListener('activate', e => {

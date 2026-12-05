@@ -435,6 +435,26 @@ textarea.inp { padding: 10px 12px; min-height: 80px; resize: vertical; }
 .sci .app { border-left: 2px solid var(--ember); padding-left: 10px; color: var(--ink); font-size: 14px; }
 pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-height: 180px; overflow: auto; font-size: 11px; white-space: pre-wrap; word-break: break-all; margin: 0; }
 
+/* ---------- alternativas ---------- */
+.alt-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.alt-row .chip { min-height: 32px; padding: 0 12px; font-size: 13px; color: var(--ember-hi); }
+.alt-row .chip svg { width: 15px; height: 15px; }
+.plain { background: none; border: 0; padding: 0; text-align: left; color: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.plan-li { gap: 10px; }
+.lockgrp { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px dashed var(--line); }
+.lockgrp .grow { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lockgrp .s { color: var(--ash); font-size: 13px; }
+.sheet-body h3 { margin-top: 4px; }
+
+/* ---------- pausa e HIIT ---------- */
+.pz { display: flex; gap: 12px; align-items: center; }
+.pz .grow { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pz b { font: 800 22px/1 var(--display); color: var(--ember); letter-spacing: .01em; }
+.pz span { font-size: 13px; color: var(--ash); }
+.s-head .clock.paused { color: var(--ember); animation: blink 1.2s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.hint { text-align: center; font-size: 15px; line-height: 1.35; color: var(--ink); min-height: 21px; margin: 0; text-wrap: balance; }
+
 @media (min-width: 720px) {
   .hero .letter { font-size: 128px; }
 }
@@ -465,7 +485,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     chair: { n: 'Cadeira firme', d: 'Apoio para remadas, búlgaro e desenvolvimento sentado.', def: true },
     step: { n: 'Degrau ou escada', d: 'Panturrilha com amplitude completa.', def: true },
     sofa: { n: 'Sofá ou cama', d: 'Apoio para elevação pélvica e para prender os pés na nórdica.', def: true },
-    pullup: { n: 'Barra fixa de porta', d: 'Libera a escada de barra fixa no lugar da remada curvada.', def: false },
+    pullup: { n: 'Barra fixa de porta', d: 'Libera barra fixa, escápula na barra e joelhos pendurado como alternativas. Do nível II em diante, a barra entra no treino C.', def: false },
     band: { n: 'Super band (elástico)', d: 'Barra assistida e face pull.', def: false },
     bench: { n: 'Banco de musculação', d: 'Troca supino e crucifixo no chão por versões no banco.', def: false },
     table: { n: 'Mesa robusta', d: 'Remada invertida com o peso do corpo.', def: false }
@@ -513,7 +533,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       yt: 'agachamento afundo parado halteres execução', ye: 'dumbbell split squat form'
     },
     bulgaro: {
-      n: 'Agachamento búlgaro', g: 'quadriceps', m: { quadriceps: 1, gluteos: 0.5 }, impl: ['db_pair', 'db_single'], k: 'c', uni: 1, req: ['chair'], start: 0.15,
+      n: 'Agachamento búlgaro', g: 'quadriceps', m: { quadriceps: 1, gluteos: 0.5 }, impl: ['db_pair', 'db_single', 'bw'], k: 'c', uni: 1, req: ['chair'], start: 0.15,
       s: ['Apoie o peito do pé de trás numa cadeira firme (encostada na parede) ou no sofá.',
         'Pé da frente cerca de dois passos à frente, halteres ao lado do corpo.',
         'Desça até a coxa da frente ficar paralela ao chão ou um pouco abaixo.',
@@ -644,7 +664,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       yt: 'elevação pélvica com barra em casa no sofá', ye: 'barbell hip thrust at home couch'
     },
     ponte_glutea: {
-      n: 'Ponte de glúteo com halter', g: 'gluteos', m: { gluteos: 1, posteriores: 0.25 }, impl: ['db_single'], k: 'i', start: 0.2,
+      n: 'Ponte de glúteo com halter', g: 'gluteos', m: { gluteos: 1, posteriores: 0.25 }, impl: ['db_single', 'bw'], k: 'i', start: 0.2,
       s: ['Deite de costas, joelhos dobrados, pés apoiados no chão.', 'Apoie o halter sobre o quadril e segure-o com as mãos.',
         'Eleve o quadril até alinhar com coxas e tronco; pause 1 a 2 s.', 'Desça devagar.'],
       c: ['Contraia o glúteo antes de subir.'], e: ['Subir arqueando a lombar.'],
@@ -846,6 +866,61 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       c: ['Teste a mesa antes: madeira maciça, sem tampo solto.'], e: ['Quadril cai durante a puxada.'],
       yt: 'remada invertida embaixo da mesa', ye: 'inverted row under table'
     },
+    remada_toalha: {
+      n: 'Remada na porta com toalha', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', bwf: 0.45,
+      s: ['Jogue uma toalha grossa por cima de uma porta fechada e trancada e segure as duas pontas.',
+        'Fique do lado para onde a porta não abre: ao puxar, ela encosta no batente em vez de abrir.',
+        'Pés perto da base da porta, incline o corpo para trás até esticar os braços.',
+        'Puxe o peito em direção à porta com os cotovelos rentes ao tronco e aperte as escápulas por 1 s.',
+        'Volte devagar até esticar os braços.'],
+      c: ['Pés mais à frente, corpo mais deitado: fica mais difícil.', 'Corpo reto da cabeça aos calcanhares.'],
+      e: ['Quadril caindo durante a puxada.', 'Toalha fina que escorrega da mão.'],
+      yt: 'remada com toalha na porta', ye: 'door towel row'
+    },
+    barra_cadeira: {
+      n: 'Barra fixa com apoio na cadeira', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup', 'chair'], bwf: 0.6, rr: [5, 10],
+      s: ['Coloque uma cadeira firme sob a barra, um pouco à frente do corpo.',
+        'Segure a barra com pegada pronada um pouco mais larga que os ombros e apoie a ponta dos pés (ou um pé) na cadeira.',
+        'Puxe até o queixo passar da barra, usando as pernas só o necessário para completar.',
+        'Desça em 2 a 3 s até estender os braços.'],
+      c: ['Quanto menos as pernas empurram, mais difícil. Vá tirando a ajuda das pernas a cada semana.', 'Comece cada rep puxando as escápulas para baixo, antes de dobrar os cotovelos.'],
+      e: ['Empurrar forte com as pernas, como num agachamento.', 'Meias repetições: estenda os braços embaixo.'],
+      yt: 'barra fixa assistida com cadeira iniciante', ye: 'chair assisted pull up'
+    },
+    escapula_barra: {
+      n: 'Escápula na barra', g: 'costas', m: { costas: 0.5 }, impl: ['bw'], k: 'i', req: ['pullup'], bwf: 0.3, rr: [8, 12],
+      s: ['Pendure-se na barra com os braços estendidos, pegada na largura dos ombros.',
+        'Sem dobrar os cotovelos, puxe as escápulas para baixo e um pouco para trás: o corpo sobe alguns centímetros.',
+        'Segure 1 a 2 s no alto.', 'Desça devagar até ficar pendurado de novo, com os ombros perto das orelhas.'],
+      c: ['Cotovelos estendidos o tempo todo: o movimento é só das escápulas.', 'Pense em guardar os ombros no bolso de trás.'],
+      e: ['Dobrar os cotovelos e transformar numa barra curta.', 'Balançar o corpo.'],
+      yt: 'escápula na barra fixa scapular pull up', ye: 'scapular pull ups'
+    },
+    elev_joelhos_barra: {
+      n: 'Elevação de joelhos na barra', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', req: ['pullup'], rr: [6, 12],
+      s: ['Pendure-se na barra com os ombros ativos (escápulas levemente puxadas para baixo).',
+        'Suba os joelhos em direção ao peito enrolando a pelve para cima.',
+        'Desça devagar, sem balançar, até as pernas ficarem estendidas.'],
+      c: ['Enrole a pelve: joelho subindo sem a pelve virar trabalha mais o quadril que o abdômen.', 'Controle a descida para o corpo não virar um pêndulo.'],
+      e: ['Usar embalo.', 'Ficar pendurado com os ombros soltos por muito tempo.'],
+      yt: 'elevação de joelhos na barra fixa abdominal', ye: 'hanging knee raise'
+    },
+    pike: {
+      n: 'Flexão pike', g: 'ombros', m: { ombros: 1, triceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pike', bwf: 0.5,
+      s: ['Mãos no chão na largura dos ombros, quadril alto: o corpo forma um V invertido.',
+        'Dobre os cotovelos levando o topo da cabeça em direção ao chão, um pouco à frente das mãos.',
+        'Empurre de volta até estender os braços.'],
+      c: ['Quanto mais perto os pés das mãos, mais vertical e mais difícil.', 'Cotovelos para trás, não abertos para os lados.'],
+      e: ['Descer o peito em vez da cabeça (vira uma flexão comum).', 'Amplitude curta.'],
+      yt: 'flexão pike ombro execução', ye: 'pike push up form'
+    },
+    pike_elevado: {
+      n: 'Flexão pike com pés elevados', g: 'ombros', m: { ombros: 1, triceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pike', req: ['chair'], bwf: 0.65,
+      s: ['Pés numa cadeira firme, mãos no chão, quadril alto acima dos ombros.',
+        'Desça a cabeça até perto do chão, à frente das mãos.', 'Empurre de volta até estender os braços.'],
+      c: ['Tronco quase vertical: é o passo antes da parada de mão na parede.'], e: ['Quadril baixo demais.'],
+      yt: 'pike push up pés elevados', ye: 'elevated pike push up'
+    },
     barra_negativa: {
       n: 'Barra fixa negativa', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup'], bwf: 0.95, rr: [3, 6],
       s: ['Use uma cadeira para subir até o queixo passar da barra.', 'Tire os pés e desça em 3 a 5 s até estender os braços.', 'Volte à cadeira e repita.'],
@@ -853,7 +928,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       yt: 'barra fixa negativa iniciante', ye: 'negative pull ups'
     },
     barra_band: {
-      n: 'Barra fixa com elástico', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup', 'band'], bwf: 0.7,
+      n: 'Barra fixa com elástico', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup', 'band'], bwf: 0.7, rr: [6, 12],
       s: ['Passe o elástico pela barra e apoie o joelho (ou o pé) nele.', 'Pegada pronada um pouco mais larga que os ombros.', 'Puxe até o queixo passar da barra; desça até estender.'],
       c: ['Elástico mais fino, menos ajuda.'], e: ['Balançar o corpo.'],
       yt: 'barra fixa com elástico super band', ye: 'band assisted pull up'
@@ -865,13 +940,13 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       yt: 'barra fixa pronada execução', ye: 'pull up form'
     },
     barra_supinada: {
-      n: 'Barra supinada', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup'], bwf: 0.95,
+      n: 'Barra supinada', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['bw'], k: 'c', ladder: 'pull', req: ['pullup'], bwf: 0.95, rr: [4, 10],
       s: ['Pegada supinada (palmas para você) na largura dos ombros.', 'Puxe até o queixo passar da barra.', 'Desça até estender.'],
       c: ['Mais bíceps e dorsal baixo.'], e: ['Cortar a descida.'],
       yt: 'barra fixa supinada chin up', ye: 'chin up form'
     },
     barra_carga: {
-      n: 'Barra fixa com carga', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['pack'], k: 'c', ladder: 'pull', req: ['pullup'], bwf: 0.95,
+      n: 'Barra fixa com carga', g: 'costas', m: { costas: 1, biceps: 0.5 }, impl: ['pack'], k: 'c', ladder: 'pull', req: ['pullup'], bwf: 0.95, rr: [4, 8],
       s: ['Coloque anilhas numa mochila bem presa.', 'Faça a barra pronada ou supinada.', 'Aumente a carga ao completar o topo da faixa.'],
       c: ['Mochila justa ao corpo.'], e: ['Balançar.'],
       yt: 'barra fixa com carga mochila', ye: 'weighted pull up backpack'
@@ -934,52 +1009,52 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
 
     /* ---------- CORE ---------- */
     prancha: {
-      n: 'Prancha', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1,
+      n: 'Prancha', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1, rr: [20, 40],
       s: ['Antebraços no chão, cotovelos sob os ombros.', 'Corpo reto: contraia abdômen, glúteos e coxas ao mesmo tempo.', 'Respire curto, sem deixar o quadril cair.'],
       c: ['Encaixe a pelve, como se fosse fechar o zíper de uma calça justa.'], e: ['Quadril alto ou caído.'],
       yt: 'prancha abdominal execução correta', ye: 'plank form'
     },
     prancha_lateral: {
-      n: 'Prancha lateral', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1, uni: 1,
+      n: 'Prancha lateral', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1, uni: 1, rr: [20, 40],
       s: ['De lado, antebraço no chão sob o ombro, pés empilhados.', 'Eleve o quadril até o corpo ficar reto.', 'Segure o tempo e troque de lado.'],
       c: ['Quadril para a frente, alinhado.'], e: ['Quadril caindo para trás.'],
       yt: 'prancha lateral execução', ye: 'side plank form'
     },
     dead_bug: {
-      n: 'Dead bug', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', uni: 1,
+      n: 'Dead bug', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', uni: 1, rr: [6, 10],
       s: ['Deitado de costas, braços para o teto, quadril e joelhos a 90°.', 'Cole a lombar no chão.',
         'Estenda o braço direito para trás e a perna esquerda à frente, devagar, sem descolar a lombar.', 'Volte e alterne.'],
       c: ['Expire enquanto estende.'], e: ['Lombar descolando do chão.'],
       yt: 'dead bug abdominal execução', ye: 'dead bug exercise'
     },
     hollow: {
-      n: 'Hollow hold', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1,
+      n: 'Hollow hold', g: 'core', m: { core: 1 }, impl: ['time'], k: 'i', time: 1, rr: [15, 30],
       s: ['Deitado, lombar colada no chão.', 'Eleve ombros e pernas, braços estendidos atrás da cabeça.', 'Segure sem a lombar descolar. Joelhos dobrados deixam mais fácil.'],
       c: ['Corpo em forma de canoa.'], e: ['Arquear a lombar.'],
       yt: 'hollow hold execução', ye: 'hollow body hold'
     },
     abdominal_carga: {
-      n: 'Abdominal com anilha', g: 'core', m: { core: 1 }, impl: ['plate', 'db_single'], k: 'i', start: 0.05,
+      n: 'Abdominal com anilha', g: 'core', m: { core: 1 }, impl: ['plate', 'db_single'], k: 'i', start: 0.05, rr: [10, 15],
       s: ['Deitado, joelhos dobrados, anilha segura sobre o peito.', 'Enrole o tronco aproximando as costelas da pelve, sem puxar o pescoço.',
         'Pause 1 s no topo.', 'Desça devagar até as escápulas tocarem o chão.'],
       c: ['É uma flexão da coluna, não uma subida do tronco inteiro.'], e: ['Puxar a cabeça com as mãos.'],
       yt: 'abdominal com anilha execução', ye: 'weighted crunch form'
     },
     elevacao_pernas: {
-      n: 'Elevação de pernas deitado', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i',
+      n: 'Elevação de pernas deitado', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', rr: [8, 15],
       s: ['Deitado, mãos ao lado do quadril.', 'Eleve as pernas estendidas até a vertical, tirando levemente o quadril do chão no final.', 'Desça devagar sem deixar a lombar arquear.'],
       c: ['Quanto mais lenta a descida, melhor.'], e: ['Lombar arqueando na descida.'],
       yt: 'elevação de pernas deitado abdominal', ye: 'lying leg raise form'
     },
     rollout_parcial: {
-      n: 'Rollout com barra (parcial)', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', ladder: 'roll',
+      n: 'Rollout com barra (parcial)', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', ladder: 'roll', rr: [6, 12], eq: 'Barra',
       s: ['Coloque uma anilha de 5 kg de cada lado da barra e prenda bem.', 'Ajoelhado sobre uma almofada, mãos na barra sob os ombros.',
         'Role a barra à frente com o abdômen contraído, até metade do caminho.', 'Volte puxando com o abdômen.'],
       c: ['Pelve encaixada: a lombar não pode afundar.'], e: ['Ir longe demais cedo demais.'],
       yt: 'rollout com barra e anilhas abdominal', ye: 'barbell ab rollout'
     },
     rollout: {
-      n: 'Rollout com barra', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', ladder: 'roll',
+      n: 'Rollout com barra', g: 'core', m: { core: 1 }, impl: ['bw'], k: 'i', ladder: 'roll', rr: [6, 12], eq: 'Barra',
       s: ['Mesma montagem do rollout parcial.', 'Role até o corpo quase encostar no chão, mantendo a pelve encaixada.', 'Volte puxando com o abdômen.'],
       c: ['Braços estendidos o tempo todo.'], e: ['Lombar afundando no ponto mais longe.'],
       yt: 'rollout completo com barra', ye: 'full barbell rollout'
@@ -1021,12 +1096,38 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
 
   const LADDERS = {
     push: { n: 'Flexão', r: ['flexao_inclinada', 'flexao', 'flexao_deficit', 'flexao_pes_elev', 'flexao_deficit_pes', 'flexao_carga'] },
-    pull: { n: 'Barra fixa', r: ['barra_negativa', 'barra_band', 'barra_fixa', 'barra_supinada', 'barra_carga'] },
+    pull: { n: 'Barra fixa', r: ['barra_cadeira', 'barra_negativa', 'barra_band', 'barra_fixa', 'barra_supinada', 'barra_carga'] },
+    pike: { n: 'Pike', r: ['pike', 'pike_elevado'] },
     nordica: { n: 'Nórdica', r: ['nordica_assist', 'nordica_neg', 'nordica_completa'] },
     sissy: { n: 'Sissy squat', r: ['sissy_assist', 'sissy_completo', 'sissy_carga'] },
     flexora: { n: 'Flexora deslizante', r: ['leg_curl_desl', 'leg_curl_desl_uni'] },
     roll: { n: 'Rollout', r: ['rollout_parcial', 'rollout'] }
   };
+
+  // Padrões de movimento: cada exercício pertence a um. As alternativas de um exercício saem daqui
+  const PATTERNS = {
+    agachamento: { n: 'Agachamento', ids: ['agach_goblet', 'agach_goblet_calc', 'agach_frontal'] },
+    unilateral: { n: 'Agachamento unilateral', ids: ['bulgaro', 'agach_split', 'afundo_reverso'] },
+    quad_iso: { n: 'Quadríceps isolado', ids: ['sissy_assist', 'sissy_completo', 'sissy_carga'] },
+    dobradica: { n: 'Dobradiça de quadril', ids: ['rdl_halteres', 'rdl_barra', 'rdl_uni'] },
+    flexora: { n: 'Flexão de joelho', ids: ['leg_curl_desl', 'leg_curl_desl_uni', 'nordica_assist', 'nordica_neg', 'nordica_completa'] },
+    gluteo: { n: 'Extensão de quadril', ids: ['hip_thrust', 'ponte_glutea'] },
+    panturrilha: { n: 'Panturrilha', ids: ['panturrilha_uni', 'panturrilha_sentado'] },
+    empurrar_h: { n: 'Empurrar à frente', ids: ['supino_chao_halteres', 'supino_chao_barra', 'supino_halteres_banco', 'supino_inclinado_halteres', 'flexao_inclinada', 'flexao', 'flexao_deficit', 'flexao_pes_elev', 'flexao_deficit_pes', 'flexao_carga'] },
+    crucifixo: { n: 'Crucifixo', ids: ['crucifixo_chao', 'crucifixo_banco'] },
+    empurrar_v: { n: 'Empurrar para cima', ids: ['desenvolvimento_halteres', 'desenvolvimento_uni', 'desenvolvimento_barra', 'pike', 'pike_elevado'] },
+    lateral: { n: 'Deltoide lateral', ids: ['elevacao_lateral', 'elevacao_lateral_uni'] },
+    posterior: { n: 'Deltoide posterior e escápulas', ids: ['crucifixo_inverso', 'face_pull_band', 'escapula_barra'] },
+    remada: { n: 'Puxar à frente (remada)', ids: ['remada_unilateral', 'remada_curvada_halteres', 'remada_curvada_barra', 'remada_apoio_peito', 'remada_invertida', 'remada_toalha'] },
+    puxada: { n: 'Puxar de cima (puxada)', ids: ['barra_cadeira', 'barra_negativa', 'barra_band', 'barra_fixa', 'barra_supinada', 'barra_carga', 'pullover'],
+      tip: 'Puxar de cima é o único movimento de costas que nenhum halter substitui: é ele que dá largura.' },
+    trapezio: { n: 'Trapézio', ids: ['encolhimento'] },
+    biceps: { n: 'Flexão de cotovelo', ids: ['rosca_alternada', 'rosca_direta', 'rosca_martelo', 'rosca_scott_cadeira', 'rosca_concentrada', 'rosca_inclinada'] },
+    triceps: { n: 'Extensão de cotovelo', ids: ['triceps_frances', 'triceps_testa', 'supino_fechado_chao', 'flexao_fechada', 'mergulho_cadeira'] },
+    core_est: { n: 'Estabilidade do tronco', ids: ['prancha', 'prancha_lateral', 'dead_bug', 'hollow', 'rollout_parcial', 'rollout'] },
+    core_flex: { n: 'Flexão do tronco', ids: ['abdominal_carga', 'elevacao_pernas', 'elev_joelhos_barra'] }
+  };
+  Object.keys(PATTERNS).forEach(k => PATTERNS[k].ids.forEach(id => { if (EX[id]) EX[id].p = k; }));
 
   // Técnicas de intensidade e de execução
   const TECH = {
@@ -1045,11 +1146,11 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   }
 
   const HIIT = {
-    1: { rounds: 6, work: 30, rest: 60, d: 'Ritmo moderado: dá para falar frases curtas.' },
-    2: { rounds: 8, work: 30, rest: 60, d: 'Forte: só frases curtas.' },
-    3: { rounds: 8, work: 40, rest: 60, d: 'Muito forte: 2 ou 3 palavras por vez.' },
-    4: { rounds: 8, work: 40, rest: 50, d: 'Muito forte: 2 ou 3 palavras por vez.' },
-    5: { rounds: 8, work: 40, rest: 50, d: 'Muito forte: 2 ou 3 palavras por vez.' }
+    1: { rounds: 6, work: 30, rest: 60, d: 'No forte, ritmo moderado: ainda dá para falar frases curtas.' },
+    2: { rounds: 8, work: 30, rest: 60, d: 'No forte, só frases curtas.' },
+    3: { rounds: 8, work: 40, rest: 60, d: 'No forte, só 2 ou 3 palavras por vez.' },
+    4: { rounds: 8, work: 40, rest: 50, d: 'No forte, só 2 ou 3 palavras por vez.' },
+    5: { rounds: 8, work: 40, rest: 50, d: 'No forte, só 2 ou 3 palavras por vez.' }
   };
 
   const L4_WORKOUTS = [
@@ -1296,7 +1397,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       refs: ['Dinoff et al., 2017. European Journal of Neuroscience', 'Roig et al., 2013. Neuroscience & Biobehavioral Reviews'] }
   ];
 
-  G.MYO_DATA = { GROUPS, GROUP_ORDER, EQUIP, IMPL, EX, LADDERS, TECH, HIIT, LEVELS, FOCUS_BLOCKS, EFFORT, SRPE, FOODS, SCIENCE };
+  G.MYO_DATA = { GROUPS, GROUP_ORDER, EQUIP, IMPL, EX, LADDERS, PATTERNS, TECH, HIIT, LEVELS, FOCUS_BLOCKS, EFFORT, SRPE, FOODS, SCIENCE };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
@@ -1353,6 +1454,10 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     out.spec = Object.assign({ focus: 'peito_ombros', start: null }, st.spec || {});
     ['ladders', 'overrides', 'ex', 'tech', 'fuel', 'seen'].forEach(k => { if (!out[k] || typeof out[k] !== 'object') out[k] = {}; });
     ['sessions', 'body'].forEach(k => { if (!Array.isArray(out[k])) out[k] = []; });
+    Object.keys(out.overrides).forEach(k => {
+      const ex = D.EX[out.overrides[k]];
+      if (ex && ex.ladder) { if (!out.ladders[ex.ladder]) out.ladders[ex.ladder] = out.overrides[k]; out.overrides[k] = 'L:' + ex.ladder; }
+    });
     return out;
   };
 
@@ -1480,7 +1585,8 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   };
   E.resolveSlot = (slot, st, key) => {
     const ov = key && st.overrides[key];
-    if (ov && D.EX[ov] && E.hasEquip(D.EX[ov], st)) return ov;
+    if (ov && ov.indexOf('L:') === 0) { const r = D.LADDERS[ov.slice(2)] ? E.currentRung(ov.slice(2), st, 0) : null; if (r) return r; }
+    else if (ov && D.EX[ov] && E.hasEquip(D.EX[ov], st)) return D.EX[ov].ladder ? (E.currentRung(D.EX[ov].ladder, st, 0) || ov) : ov;
     if (slot.L) { const r = E.currentRung(slot.L, st, slot.r0); if (r) return r; }
     const xs = Array.isArray(slot.x) ? slot.x : (slot.x ? [slot.x] : []);
     for (const id of xs) if (E.hasEquip(D.EX[id], st)) return id;
@@ -1492,15 +1598,54 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   E.allWorkouts = (st, n) => E.workouts(st, n).concat(E.bonusWorkouts(st, n));
   E.slotKey = (lvl, wid, bi, si) => lvl + wid + ':' + bi + '.' + si;
 
-  // alternativas para o botão "trocar": mesma escada, preferências do slot e mesmo grupo
-  E.alternatives = (st, it) => {
-    const ex = D.EX[it.exId], out = [];
-    const add = id => { if (D.EX[id] && E.hasEquip(D.EX[id], st) && id !== it.exId && out.indexOf(id) < 0) out.push(id); };
-    if (ex.ladder) E.rungs(ex.ladder, st).forEach(add);
-    const xs = it.slot && it.slot.x ? (Array.isArray(it.slot.x) ? it.slot.x : [it.slot.x]) : [];
-    xs.forEach(add);
-    Object.keys(D.EX).forEach(id => { if (D.EX[id].g === ex.g) add(id); });
-    return out;
+  // equipamento que define o exercício, em palavras
+  E.equipOf = ex => {
+    if (ex.eq) return ex.eq;
+    const req = ex.req || [];
+    let t;
+    if (req.indexOf('pullup') >= 0) t = 'Barra fixa';
+    else if (req.indexOf('band') >= 0) t = 'Elástico';
+    else t = ({ barbell: 'Barra', db_pair: 'Halteres', db_single: 'Halter', plate_pair: 'Anilhas', plate: 'Anilha', pack: 'Mochila com anilhas' })[ex.impl[0]] || (req.indexOf('table') >= 0 ? 'Mesa' : 'Peso do corpo');
+    if (req.indexOf('bench') >= 0) t += ' e banco';
+    return t;
+  };
+  // alternativas de um exercício: mesmo movimento, mesmo músculo e as que pedem outro equipamento.
+  // Escadas aparecem como um item só (o degrau atual), exceto a escada do próprio exercício.
+  E.altGroups = (st, exId, slot) => {
+    const ex = D.EX[exId], seen = {}, same = [], group = [], lockedBy = {};
+    seen[exId] = 1;
+    const rep = id => { const e = D.EX[id]; return e.ladder && e.ladder !== ex.ladder ? E.currentRung(e.ladder, st, 0) : id; };
+    const push = (arr, id) => { if (id && !seen[id]) { seen[id] = 1; arr.push(id); } };
+    if (ex.ladder) E.rungs(ex.ladder, st).forEach(id => push(same, id));
+    const xs = slot && slot.x ? (Array.isArray(slot.x) ? slot.x : [slot.x]) : [];
+    if (slot && slot.L) push(same, E.currentRung(slot.L, st, slot.r0));
+    xs.forEach(id => { if (D.EX[id] && E.hasEquip(D.EX[id], st)) push(same, rep(id)); });
+    const ids = Object.keys(D.EX);
+    ids.forEach(id => { const e = D.EX[id]; if (e.p === ex.p && E.hasEquip(e, st)) push(same, rep(id)); });
+    // mesmo músculo: só exercícios em que ele é o alvo principal (encolhimento não substitui uma remada)
+    const main = e => e.g === ex.g && (e.m[ex.g] || 0) >= 1;
+    ids.forEach(id => { const e = D.EX[id]; if (main(e) && e.p !== ex.p && E.hasEquip(e, st)) push(group, rep(id)); });
+    const doneLadder = {};
+    ids.forEach(id => {
+      const e = D.EX[id];
+      if (seen[id] || E.hasEquip(e, st) || (e.p !== ex.p && !main(e))) return;
+      if (e.ladder) { if (doneLadder[e.ladder] || E.rungs(e.ladder, st).length) return; doneLadder[e.ladder] = 1; }
+      const need = (e.req || []).filter(r => !st.settings.equip[r]);
+      const k = need.join('+');
+      (lockedBy[k] = lockedBy[k] || { need, ids: [] }).ids.push(id);
+    });
+    return { same, group, locked: Object.keys(lockedBy).map(k => lockedBy[k]) };
+  };
+  E.alternatives = (st, it) => { const g = E.altGroups(st, it.exId, it.slot); return g.same.concat(g.group); };
+  // exercício que o plano usaria sem a escolha do usuário
+  E.slotDefault = (st, slot) => E.resolveSlot(slot, st, null);
+  // grava a escolha para os próximos treinos (escadas guardam a escada, não o degrau)
+  E.setChoice = (st, key, slot, id) => {
+    const e = D.EX[id];
+    if (!e) return;
+    if (e.ladder) st.ladders[e.ladder] = id;
+    if (E.slotDefault(st, slot) === id) { delete st.overrides[key]; return; }
+    st.overrides[key] = e.ladder ? 'L:' + e.ladder : id;
   };
 
   E.mesoWeek = (st, now) => {
@@ -1531,13 +1676,14 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
         const exId = E.resolveSlot(slot, st, key);
         const ex = D.EX[exId];
         if (!ex) return;
-        let sets = slot.sets, reps = (ex.rr || slot.r).slice(), rir = (slot.rir || L.rir).slice();
+        let sets = slot.sets, slotReps = slot.r.slice(), rir = (slot.rir || L.rir).slice();
         if (spec) {
           if (spec.groups.indexOf(ex.g) >= 0) sets += (meso.week >= 2 && meso.week <= 5) ? Math.min(meso.week - 1, 2) : 0;
           else sets = Math.max(2, sets - 1);
-          if (meso.week >= 4 && meso.week <= 5 && ex.k === 'c' && !ex.rr) reps = [Math.max(4, reps[0] - 2), Math.max(6, reps[1] - 3)];
+          if (meso.week >= 4 && meso.week <= 5 && ex.k === 'c') slotReps = [Math.max(4, slotReps[0] - 2), Math.max(6, slotReps[1] - 3)];
         }
-        items.push({ key, slot, exId, sets, reps, rir, rest: slot.rest, t: slot.t || null, isKey: !!slot.key });
+        const reps = (ex.rr || slotReps).slice();
+        items.push({ key, slot, exId, sets, reps, slotReps, rir, rest: slot.rest, t: slot.t || null, isKey: !!slot.key, chosen: !!(key && st.overrides[key]) });
       });
       if (items.length) plan.blocks.push(items);
     });
@@ -1783,6 +1929,14 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     if (tooEasy && minR >= Math.ceil((lo + hi) / 2)) { loadUp(); if (res.action === 'up' || res.action === 'rung') res.msg = 'Sobrou muito. ' + res.msg; return res; }
     if (tooEasy) { res.action = 'reps'; res.reps = Math.min(minR + 2, hi); res.msg = 'Sobrou muito: +2 ' + unit + ' por série (meta ' + res.reps + ').'; return res; }
     if (minR < lo) {
+      if (ex.ladder && ex.impl[0] === 'bw' && E.mean(reps) < lo - 1) {
+        const rungs = E.rungs(ex.ladder, st), i = rungs.indexOf(it.exId);
+        if (i > 0) {
+          res.action = 'rungdown'; res.next = rungs[i - 1]; res.tot = 0; res.impl = 'bw'; res.reps = lo; res.ext = 0;
+          res.msg = 'Bem abaixo de ' + lo + ' reps: volte para ' + D.EX[res.next].n + ' e suba de novo quando fechar a faixa lá.';
+          return res;
+        }
+      }
       if (firstR < lo - 1 && done[0].rir <= 1) {
         const dn = E.stepOpt(ex, st, tot, -1, impl);
         if (dn && tot > 0) { res.action = 'down'; setNext(dn); res.reps = lo; res.msg = 'Carga pesada para a faixa: desça para ' + kgt(dn) + ' e reconstrua.'; return res; }
@@ -1808,7 +1962,8 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       ready: meta.ready || null, srpe: meta.srpe || null, note: meta.note || '', hiit: meta.hiit || null, cog: meta.cog || null,
       items: [], prs: []
     };
-    rec.min = Math.max(1, Math.round((now - new Date(rec.start)) / 60000));
+    rec.min = Math.max(1, Math.round(meta.activeMin != null ? meta.activeMin : (now - new Date(rec.start)) / 60000));
+    if (meta.pausedMin) rec.pausedMin = meta.pausedMin;
     const flat = [];
     plan.blocks.forEach(items => items.forEach(it => flat.push(it)));
     flat.forEach((it, i) => {
@@ -1823,7 +1978,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
         if (ev) {
           item.eval = ev;
           const ex = D.EX[item.exId];
-          if (ev.action === 'rung' && ev.next) { st.ladders[ex.ladder] = ev.next; }
+          if ((ev.action === 'rung' || ev.action === 'rungdown') && ev.next) { st.ladders[ex.ladder] = ev.next; }
           else st.ex[item.exId] = { tot: ev.tot, impl: ev.impl, reps: ev.reps, ext: ev.ext || 0, at: rec.day };
         }
       }
@@ -2097,7 +2252,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   'use strict';
   const D = window.MYO_DATA, E = window.MyoEngine;
   const KEY = 'myogym:v1';
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const IN_FRAME = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -2244,7 +2399,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       else if (!on && WL) { await WL.release(); WL = null; }
     } catch (e) { WL = null; }
   }
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#session').hidden) wake(true); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#session').hidden && !(S.active && S.active.pausedAt)) wake(true); });
 
   /* ---------------- textos auxiliares ---------------- */
   const MODS = { reentrada: 'Reentrada: metade das séries', reduzido: 'Modo reduzido', recarga: 'Recarga', express: 'Express' };
@@ -2379,7 +2534,8 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     if (S.demo) h += demoBanner();
     if (S.active) {
       const done = S.active.log.reduce((a, l) => a + l.sets.filter(s => s.done).length, 0);
-      h += '<section class="note hot">' + I.timer + '<div class="grow"><b>Treino ' + esc(S.active.plan.wid) + ' em andamento</b><span class="small muted">' + plural(done, 'série feita', 'séries feitas') + ' desde ' + new Date(S.active.start).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '.</span><div class="row"><button class="btn pri sm" data-a="resume">Retomar</button></div></div></section>';
+      const pz = !!S.active.pausedAt;
+      h += '<section class="note hot">' + (pz ? I.pause : I.timer) + '<div class="grow"><b>Treino ' + esc(S.active.plan.wid) + (pz ? ' pausado' : ' em andamento') + '</b><span class="small muted">' + plural(done, 'série feita', 'séries feitas') + ', ' + mmss(elapsedMs(S.active) / 1000) + ' de treino' + (pz ? '. O relógio está parado.' : '.') + '</span><div class="row"><button class="btn pri sm" data-a="resume">' + (pz ? 'Abrir e retomar' : 'Retomar') + '</button></div></div></section>';
     }
     if (S.cogUntil && Date.now() < S.cogUntil) h += cogNote();
     if (ms.ready && L.n < 5) h += '<section class="note hot">' + I.trophy + '<div class="grow"><b>Nível ' + D.LEVELS[L.n].roman + ' liberado</b><span class="small muted">Você cumpriu as missões do nível ' + L.roman + '.</span><div class="row"><button class="btn pri sm" data-a="levelUpAsk">Ver e subir</button></div></div></section>';
@@ -2484,16 +2640,86 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
       Object.keys(D.FOCUS_BLOCKS).map(k => '<button class="chip hot ' + (S.spec.focus === k ? 'on' : '') + '" data-a="specFocus" data-k="' + k + '">' + esc(D.FOCUS_BLOCKS[k].n) + '</button>').join('') +
       '</div><p class="tiny">Trocar o foco reinicia o bloco na semana 1.</p></section>';
   }
-  function workoutSheet(n, wid) {
+  function workoutSheetHTML(n, wid) {
     const L = D.LEVELS[n - 1], w = L.workouts.find(x => x.id === wid), plan = planFor(n, wid);
-    let h = '<h2><span style="color:var(--ember)">' + wid + '</span> ' + esc(w.name) + '</h2><p class="muted small">Nível ' + L.roman + ', cerca de ' + plan.min + ' min.' + (plan.mods.length ? ' ' + plan.mods.map(m => MODS[m]).join('. ') + '.' : '') + ' Letras iguais formam um par: alterne os dois exercícios.</p><div class="list">';
+    let h = '<h2><span style="color:var(--ember)">' + wid + '</span> ' + esc(w.name) + '</h2><p class="muted small">Nível ' + L.roman + ', cerca de ' + plan.min + ' min.' + (plan.mods.length ? ' ' + plan.mods.map(m => MODS[m]).join('. ') + '.' : '') + ' Letras iguais formam um par: alterne os dois exercícios. Toque em ' + I.swap.replace('<svg', '<svg style="width:15px;height:15px;display:inline;vertical-align:-3px"') + ' para escolher outra forma de fazer cada um.</p><div class="list">';
     plan.blocks.forEach((items, bi) => items.forEach((it, ii) => {
       const ex = D.EX[it.exId], lab = blockLetter(bi) + (items.length > 1 ? ii + 1 : '');
-      h += '<button class="li" data-a="tech" data-ex="' + it.exId + '"><span class="badge">' + lab + '</span><div class="grow"><div class="t">' + esc(ex.n) + '</div><div class="s">' + it.sets + ' × ' + repTxt(it, ex) + ', descanso ' + it.rest + ' s' + (it.t ? '. ' + D.TECH[it.t].n : '') + '</div></div>' + I.chevR.replace('<svg', '<svg class="chev"') + '</button>';
+      const nAlt = E.alternatives(S, it).length;
+      h += '<div class="li plan-li"><span class="badge">' + lab + '</span><button class="grow plain" data-a="tech" data-ex="' + it.exId + '"><span class="t">' + esc(ex.n) + '</span><span class="s">' + esc(E.equipOf(ex)) + ', ' + it.sets + ' × ' + repTxt(it, ex) + (it.t ? '. ' + D.TECH[it.t].n : '') + '</span>' + (it.chosen ? '<span class="tag hot">sua escolha</span>' : '') + '</button>' +
+        (nAlt ? '<button class="icon-btn" data-a="planAlt" data-n="' + n + '" data-w="' + wid + '" data-bi="' + bi + '" data-si="' + ii + '" aria-label="Alternativas para ' + esc(ex.n) + '">' + I.swap + '</button>' : '') + '</div>';
     }));
     h += '</div>';
     if (n === S.level.n) h += '<button class="btn pri block" data-a="prestart" data-w="' + wid + '">' + I.play + 'Começar este treino</button>';
-    openSheet(h, w.name);
+    return h;
+  }
+  function workoutSheet(n, wid) {
+    U.ws = { n, wid };
+    openSheet(workoutSheetHTML(n, wid), D.LEVELS[n - 1].workouts.find(x => x.id === wid).name);
+  }
+
+  /* ---- Alternativas de um exercício ---- */
+  function altCtxSession(f) {
+    const a = A();
+    let ctx = null;
+    a.plan.blocks.forEach((items, b) => items.forEach((x, i) => { if (fidx(a.plan, b, i) === f) ctx = { mode: 'session', f, key: x.key, slot: x.slot, exId: a.log[f].exId, it: x }; }));
+    return ctx;
+  }
+  function altCtxPlan(n, wid, bi, si) {
+    const it = planFor(n, wid).blocks[bi][si];
+    return { mode: 'plan', n, wid, bi, si, key: it.key, slot: it.slot, exId: it.exId, it };
+  }
+  function altRow(id, ctx, note) {
+    const e = D.EX[id], cur = D.EX[ctx.exId];
+    const rungs = e.ladder ? E.rungs(e.ladder, S) : [];
+    let sub = esc(E.equipOf(e));
+    if (e.ladder && e.ladder === cur.ladder) sub += ', degrau ' + (rungs.indexOf(id) + 1) + ' de ' + rungs.length;
+    else if (e.ladder) sub += ', escada que sobe sozinha';
+    if (e.rr && (!ctx.it || !ctx.it.slotReps || e.rr.join() !== ctx.it.slotReps.join())) sub += ', faixa própria de ' + e.rr[0] + '–' + e.rr[1] + (e.time ? ' s' : '');
+    if (note) sub += '. ' + esc(D.PATTERNS[e.p].n);
+    return '<button class="li" data-a="altPick" data-ex="' + id + '"><div class="grow"><div class="t">' + esc(e.n) + '</div><div class="s">' + sub + '</div></div>' + I.chevR.replace('<svg', '<svg class="chev"') + '</button>';
+  }
+  function altHTML(ctx) {
+    const ex = D.EX[ctx.exId], g = E.altGroups(S, ctx.exId, ctx.slot);
+    let h = '<h2>Outra forma de fazer</h2><p class="small muted">Agora: <b style="color:var(--ink)">' + esc(ex.n) + '</b> (' + esc(E.equipOf(ex)) + '). Séries, descanso e esforço continuam os do nível; muda o exercício. Exercícios com faixa própria de reps usam a deles.</p>';
+    if (ctx.mode === 'session') h += '<div class="sw" style="border:0;padding:0"><div class="grow"><b>Lembrar nos próximos treinos</b><div class="s">Desligado, a troca vale só hoje.</div></div><button class="toggle ' + (U.altRemember ? 'on' : '') + '" data-a="altRemember" role="switch" aria-checked="' + !!U.altRemember + '" aria-label="Lembrar nos próximos treinos"></button></div>';
+    if (g.same.length) h += '<section class="stack" style="gap:4px"><h3>Mesmo movimento</h3><div class="list">' + g.same.map(id => altRow(id, ctx)).join('') + '</div></section>';
+    if (g.group.length) {
+      const tips = {}; g.group.forEach(id => { const t = D.PATTERNS[D.EX[id].p].tip; if (t) tips[t] = 1; });
+      h += '<section class="stack" style="gap:4px"><h3>Mesmo músculo, outro movimento</h3>' + Object.keys(tips).map(t => '<p class="tiny" style="color:var(--ember-hi)">' + esc(t) + '</p>').join('') + '<div class="list">' + g.group.map(id => altRow(id, ctx, true)).join('') + '</div></section>';
+    }
+    if (g.locked.length) {
+      h += '<section class="stack" style="gap:8px"><h3>Com outro equipamento</h3>' + g.locked.map(l => {
+        const names = l.ids.map(id => D.EX[id].n).join(', ');
+        const label = l.need.map(k => D.EQUIP[k].n.toLowerCase()).join(' e ');
+        return '<div class="lockgrp"><div class="grow"><b>' + esc(label.charAt(0).toUpperCase() + label.slice(1)) + '</b><span class="s">' + esc(names) + '</span></div><button class="btn sm" data-a="altHave" data-k="' + l.need.join('+') + '">Tenho</button></div>';
+      }).join('') + '</section>';
+    }
+    if (!g.same.length && !g.group.length && !g.locked.length) h += '<p class="muted">Sem alternativas para este exercício.</p>';
+    const def = E.slotDefault(S, ctx.slot);
+    if (S.overrides[ctx.key] && def && def !== ctx.exId) h += '<button class="btn ghost block" data-a="altReset">Voltar ao do plano: ' + esc(D.EX[def].n) + '</button>';
+    return h;
+  }
+  function openAlt(ctx) {
+    if (!ctx) return;
+    U.alt = ctx;
+    if (U.altRemember == null) U.altRemember = true;
+    openSheet(altHTML(ctx), 'Alternativas');
+  }
+  function refreshAlt() {
+    const c = U.alt;
+    if (!c) return;
+    U.alt = c.mode === 'session' ? altCtxSession(c.f) : altCtxPlan(c.n, c.wid, c.bi, c.si);
+    sheetBody(altHTML(U.alt));
+  }
+  function pickAlt(id) {
+    const c = U.alt;
+    if (!c) return;
+    if (c.mode === 'session') { doSwap(c.f, id, U.altRemember); return; }
+    E.setChoice(S, c.key, c.slot, id);
+    save(); closeSheet();
+    setTimeout(() => { if (U.ws) sheetBody(workoutSheetHTML(U.ws.n, U.ws.wid)); }, 30);
+    toast('Nos próximos treinos: ' + D.EX[id].n + '.');
   }
 
   /* ---- Técnica do exercício ---- */
@@ -2807,6 +3033,26 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   let tickT = null;
   const A = () => S.active;
   const fidx = (plan, b, i) => { let n = 0; for (let k = 0; k < b; k++) n += plan.blocks[k].length; return n + i; };
+  // tempo de treino descontando pausas; congela no resumo
+  function elapsedMs(a) {
+    const end = a.endAt || Date.now();
+    const paused = (a.pausedMs || 0) + (a.pausedAt ? Math.max(0, end - a.pausedAt) : 0);
+    return Math.max(0, end - new Date(a.start).getTime() - paused);
+  }
+  function pauseCore(a) {
+    if (a.pausedAt) return;
+    a.pausedAt = Date.now();
+    if (a.rest) a.rest.remain = Math.max(0, a.rest.until - a.pausedAt);
+  }
+  function resumeCore(a) {
+    if (!a.pausedAt) return;
+    const now = Date.now(), d = now - a.pausedAt;
+    a.pausedMs = (a.pausedMs || 0) + d;
+    a.pausedAt = null;
+    if (a.rest && a.rest.remain != null) { a.rest.until = now + a.rest.remain; delete a.rest.remain; }
+    if (a.hiit && a.hiit.startAt) a.hiit.startAt += d;
+  }
+  function toSummary(a) { resumeCore(a); a.rest = null; a.endAt = Date.now(); a.phase = 'summary'; }
   function stepsOf(plan) {
     const out = [];
     plan.blocks.forEach((items, b) => {
@@ -2883,7 +3129,8 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     if (cogEl && S.cogUntil) cogEl.textContent = mmss((S.cogUntil - Date.now()) / 1000);
     if (!a) return;
     const clock = $('#s-clock');
-    if (clock) clock.textContent = mmss((Date.now() - new Date(a.start)) / 1000);
+    if (clock) clock.textContent = mmss(elapsedMs(a) / 1000);
+    if (a.pausedAt) return;
     if (a.phase === 'work' && a.rest) {
       const rem = (a.rest.until - Date.now()) / 1000;
       const el = $('#rest-tm');
@@ -2900,7 +3147,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     if (!a) { el.hidden = true; return; }
     const body = $('.s-body', el), prevScroll = body ? body.scrollTop : 0;
     const st = stepsOf(a.plan), done = a.log.reduce((n, l) => n + l.sets.filter(s => s.done).length, 0);
-    let h = '<header class="s-head"><div class="in"><button class="icon-btn" data-a="sMin" aria-label="Minimizar treino">' + I.chevD + '</button><div class="t"><b>' + esc(a.plan.wid) + '</b><span>' + esc(a.plan.name) + '</span></div><span class="clock" id="s-clock">' + mmss((Date.now() - new Date(a.start)) / 1000) + '</span><button class="icon-btn" data-a="sMenu" aria-label="Opções do treino">' + I.dots + '</button></div></header>';
+    let h = '<header class="s-head"><div class="in"><button class="icon-btn" data-a="sMin" aria-label="Minimizar treino">' + I.chevD + '</button><div class="t"><b>' + esc(a.plan.wid) + '</b><span>' + esc(a.plan.name) + '</span></div><span class="clock' + (a.pausedAt ? ' paused' : '') + '" id="s-clock">' + mmss(elapsedMs(a) / 1000) + '</span>' + (a.phase !== 'summary' ? '<button class="icon-btn" data-a="sPause" aria-label="' + (a.pausedAt ? 'Retomar treino' : 'Pausar treino') + '">' + (a.pausedAt ? I.play : I.pause) + '</button>' : '') + '<button class="icon-btn" data-a="sMenu" aria-label="Opções do treino">' + I.dots + '</button></div></header>';
     h += '<div class="s-prog"><i style="width:' + (st.length ? done / st.length * 100 : 0) + '%"></i></div><div class="s-body"><div class="in">';
     if (a.phase === 'work') h += workBody(a);
     else if (a.phase === 'hiit') h += hiitBody(a);
@@ -2916,7 +3163,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     let h = '';
     if (a.plan.mods.length) h += '<div class="chips">' + a.plan.mods.map(m => '<span class="tag hot">' + MODS[m] + '</span>').join('') + '</div>';
     if (!a.warmDone) {
-      h += '<section class="card"><div class="card-h">' + I.flame.replace('<svg', '<svg class="ico"') + '<div class="grow"><h3>Aquecimento, 5 min</h3></div><button class="btn sm" data-a="sWarm">' + I.check + 'Feito</button></div><ul class="bul small"><li>2 a 3 min de corda leve.</li><li>10 agachamentos livres, 10 círculos de braço para cada lado, 10 dobradiças de quadril sem carga.</li><li>Séries de aproximação aparecem no primeiro exercício de cada bloco com carga.</li></ul></section>';
+      h += '<section class="card"><div class="card-h">' + I.flame.replace('<svg', '<svg class="ico"') + '<div class="grow"><h3>Aquecimento, 5 min</h3></div><button class="btn sm" data-a="sWarm">' + I.check + 'Feito</button></div><ul class="bul small"><li>2 a 3 min de corda leve.</li><li>10 agachamentos livres, 10 círculos de braço para cada lado, 10 dobradiças de quadril sem carga.</li>' + (S.settings.equip.pullup ? '<li>2 × 15–20 s pendurado na barra fixa, puxando as escápulas para baixo.</li>' : '') + '<li>Séries de aproximação aparecem no primeiro exercício de cada bloco com carga.</li></ul></section>';
     }
     const c = curStep();
     a.plan.blocks.forEach((items, b) => { h += blockHTML(a, b, c); });
@@ -2944,7 +3191,9 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     const ref = lg.sets.find(s => !s.done) || lg.sets[lg.sets.length - 1];
     const o = E.optFor(ex, S, ref.tot || 0, ref.impl);
     let h = '<div class="exi"><div class="hd"><span class="badge">' + lab + '</span><div class="grow"><div class="nm">' + esc(ex.n) + '</div><div class="rx">' + it.sets + ' × ' + repTxt(it, ex) + ', sobrar ' + it.rir[0] + ' a ' + it.rir[1] + ', descanso ' + Math.round(it.rest * S.settings.restScale) + ' s</div></div>' +
-      '<button class="icon-btn" data-a="tech" data-ex="' + lg.exId + '" aria-label="Técnica de ' + esc(ex.n) + '">' + I.book + '</button><button class="icon-btn" data-a="sSwap" data-f="' + f + '" aria-label="Trocar exercício">' + I.swap + '</button></div>';
+      '<button class="icon-btn" data-a="tech" data-ex="' + lg.exId + '" aria-label="Técnica de ' + esc(ex.n) + '">' + I.book + '</button></div>';
+    const nAlt = E.alternatives(S, Object.assign({}, it, { exId: lg.exId })).length;
+    h += '<div class="alt-row"><span class="tag">' + esc(E.equipOf(ex)) + '</span>' + (S.overrides[it.key] && lg.exId === E.resolveSlot(it.slot, S, it.key) ? '<span class="tag hot">sua escolha</span>' : '') + (nAlt && !lg.sets.some(x => x.done) ? '<button class="chip" data-a="sSwap" data-f="' + f + '">' + I.swap + 'Outra forma (' + nAlt + ')</button>' : '') + '</div>';
     if (it.t) h += '<div class="note" style="padding:10px 12px;background:var(--bg)">' + I.flame + '<div class="grow"><span class="small"><b>' + esc(D.TECH[it.t].n) + ':</b> ' + esc(D.TECH[it.t].d) + '</span></div></div>';
     if (!ex.time && o && o.impl !== 'bw') h += '<div class="load"><b>' + esc(E.kgText(o)) + '</b><span>' + esc(E.loadDetail(o)) + '</span></div>';
     if (it.target && it.target.first) h += '<p class="tiny">Primeira vez: a carga é um palpite. Ajuste na 1ª série para sobrar 3 a 4 reps.</p>';
@@ -2976,6 +3225,10 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   function renderFoot() {
     const a = A(), el = $('#s-foot-in');
     if (!a || !el) return;
+    if (a.pausedAt && a.phase !== 'summary') {
+      el.innerHTML = '<div class="pz"><div class="grow"><b>Treino pausado</b><span>O relógio' + (a.rest ? ', o descanso' : '') + (a.phase === 'hiit' ? ', o HIIT' : '') + ' e a duração estão parados.</span></div><button class="btn pri" data-a="sPause">' + I.play + 'Retomar</button></div>';
+      return;
+    }
     if (a.phase === 'hiit') { el.innerHTML = hiitFoot(a); return; }
     if (a.phase !== 'work') { el.innerHTML = ''; return; }
     if (a.rest) {
@@ -3021,22 +3274,30 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     const a = A();
     a.rest = null;
     if (S.settings.finisher) { a.phase = 'hiit'; a.hiit = Object.assign(E.hiitFor(S, a.plan), { startAt: null, done: false, paused: 0 }); }
-    else a.phase = 'summary';
+    else toSummary(a);
     save(); renderSession(true);
   }
   /* HIIT */
-  function hiitState(a) {
+  function hiitState(a, now) {
     const h = a.hiit, cyc = h.work + h.rest, total = h.rounds * cyc - h.rest;
-    const t = (Date.now() - h.startAt) / 1000;
+    const t = ((now || Date.now()) - h.startAt) / 1000;
     if (t < 0) return { pre: true, left: -t };
     if (t >= total) return { end: true };
     const r = Math.floor(t / cyc), w = t - r * cyc;
     return w < h.work ? { round: r + 1, ph: 'work', left: h.work - w } : { round: r + 1, ph: 'rest', left: cyc - w };
   }
+  const hiitLabel = s => s.pre ? 'Prepare-se' : s.ph === 'work' ? 'Corda' : 'Recupere';
+  const hiitHint = (a, s) => s.pre ? 'Corda na mão. Já vai começar.' : s.ph === 'work' ? 'Pule rápido, no máximo que você sustenta por ' + a.hiit.work + ' s.' : 'Pule bem devagar ou caminhe pelo quarto. Só não sente.';
   function hiitBody(a) {
     const h = a.hiit;
-    return '<section class="card"><div class="card-h">' + I.rope.replace('<svg', '<svg class="ico"') + '<div class="grow"><h3>HIIT de corda</h3><p class="tiny">' + h.rounds + ' rodadas de ' + h.work + ' s forte e ' + h.rest + ' s leve. ' + esc(h.d || '') + '</p></div></div>' +
-      '<div class="phase" id="h-ph">' + (h.startAt ? '' : 'Pronto?') + '</div><div class="bigtimer num" id="h-tm">' + mmss(h.work) + '</div><div class="center tiny" id="h-rd">Rodada 0 de ' + h.rounds + '</div>' +
+    const st = h.startAt ? hiitState(a, a.pausedAt || Date.now()) : null;
+    if (st && !st.end) {
+      return '<section class="card"><div class="card-h">' + I.rope.replace('<svg', '<svg class="ico"') + '<div class="grow"><h3>HIIT de corda</h3><p class="tiny">' + h.rounds + ' rodadas: ' + h.work + ' s forte e ' + h.rest + ' s recuperando, sem parar. ' + esc(h.d || '') + '</p></div></div>' +
+        '<div class="phase ' + (st.ph === 'work' ? 'work' : '') + '" id="h-ph">' + hiitLabel(st) + '</div><div class="bigtimer num" id="h-tm">' + mmss(st.left) + '</div><p class="hint" id="h-hint">' + esc(hiitHint(a, st)) + '</p><div class="center tiny" id="h-rd">Rodada ' + (st.pre ? 1 : st.round) + ' de ' + h.rounds + '</div>' +
+        '<p class="tiny">Sem espaço para corda: corrida estacionária com joelhos altos ou mountain climber. Depois de perna, prefira os dois a saltos.</p></section>';
+    }
+    return '<section class="card"><div class="card-h">' + I.rope.replace('<svg', '<svg class="ico"') + '<div class="grow"><h3>HIIT de corda</h3><p class="tiny">' + h.rounds + ' rodadas: ' + h.work + ' s forte e ' + h.rest + ' s recuperando, sem parar. ' + esc(h.d || '') + '</p></div></div>' +
+      '<div class="phase" id="h-ph">' + (h.startAt ? '' : 'Pronto?') + '</div><div class="bigtimer num" id="h-tm">' + mmss(h.work) + '</div><p class="hint" id="h-hint">' + (h.startAt ? '' : 'Toque em Começar com a corda na mão.') + '</p><div class="center tiny" id="h-rd">Rodada 0 de ' + h.rounds + '</div>' +
       '<p class="tiny">Sem espaço para corda: corrida estacionária com joelhos altos ou mountain climber. Depois de perna, prefira os dois a saltos.</p></section>';
   }
   function hiitFoot(a) {
@@ -3047,13 +3308,14 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   let lastHiit = '';
   function hiitTick(a) {
     const s = hiitState(a);
-    const ph = $('#h-ph'), tm = $('#h-tm'), rd = $('#h-rd');
-    if (s.end) { if (!a.hiit.done) { a.hiit.done = true; beep(990, 0.6, 0.25); buzz([300, 120, 300]); a.phase = 'summary'; a.hiitDone = true; save(); renderSession(true); } return; }
+    const ph = $('#h-ph'), tm = $('#h-tm'), rd = $('#h-rd'), hint = $('#h-hint');
+    if (s.end) { if (!a.hiit.done) { a.hiit.done = true; beep(990, 0.6, 0.25); buzz([300, 120, 300]); a.hiitDone = true; toSummary(a); save(); renderSession(true); } return; }
     const key = s.pre ? 'pre' : s.ph + s.round;
     if (key !== lastHiit) { lastHiit = key; if (!s.pre) { beep(s.ph === 'work' ? 990 : 520, 0.25, 0.22); buzz(s.ph === 'work' ? [250] : [100, 60, 100]); } }
     const sec = Math.ceil(s.left);
     if (sec <= 3 && sec >= 1 && a._lastSec !== key + sec) { a._lastSec = key + sec; beep(660, 0.07, 0.1); }
-    if (ph) { ph.textContent = s.pre ? 'Prepare-se' : s.ph === 'work' ? 'Corda' : 'Leve'; ph.className = 'phase ' + (s.ph === 'work' ? 'work' : ''); }
+    if (ph) { ph.textContent = hiitLabel(s); ph.className = 'phase ' + (s.ph === 'work' ? 'work' : ''); }
+    if (hint) hint.textContent = hiitHint(a, s);
     if (tm) tm.textContent = mmss(s.left);
     if (rd) rd.textContent = s.pre ? 'Rodada 1 de ' + a.hiit.rounds : 'Rodada ' + s.round + ' de ' + a.hiit.rounds;
   }
@@ -3061,17 +3323,19 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   function summaryBody(a) {
     const done = a.log.reduce((n, l) => n + l.sets.filter(s => s.done).length, 0);
     const vol = a.log.reduce((n, l) => n + l.sets.filter(s => s.done).reduce((m, s) => m + (s.tot || 0) * (s.reps || 0), 0), 0);
-    const min = Math.round((Date.now() - new Date(a.start)) / 60000);
+    const min = Math.max(1, Math.round(elapsedMs(a) / 60000)), pmin = Math.round((a.pausedMs || 0) / 60000);
     let h = '<section class="stack"><h1 class="vtitle" style="margin:0">Treino concluído</h1><p class="muted">' + esc(a.plan.wid + ', ' + a.plan.name) + '</p></section>';
-    h += '<div class="stats"><div class="stat"><span class="v num">' + min + '</span><span class="k">minutos</span></div><div class="stat"><span class="v num">' + done + '</span><span class="k">séries</span></div><div class="stat"><span class="v num">' + fmt(vol / 1000, 1) + '</span><span class="k">toneladas movidas</span></div></div>';
+    h += '<div class="stats"><div class="stat"><span class="v num">' + (a.durMin || min) + '</span><span class="k">minutos de treino</span></div><div class="stat"><span class="v num">' + done + '</span><span class="k">séries</span></div><div class="stat"><span class="v num">' + fmt(vol / 1000, 1) + '</span><span class="k">toneladas movidas</span></div></div>';
     h += '<section class="card"><h3>Quão duro foi o treino?</h3><div class="chips">' + D.SRPE.map(x => '<button class="chip hot ' + (a.srpe === x.v ? 'on' : '') + '" data-a="sSrpe" data-v="' + x.v + '"><b>' + x.v + '</b> ' + esc(x.n) + '</button>').join('') + '</div>' +
+      '<div class="field"><label for="s-dur">Duração do treino (min)</label><input class="inp num" id="s-dur" type="number" inputmode="numeric" min="1" max="300" value="' + (a.durMin || min) + '" data-i="sDur"><span class="tiny">' + (pmin ? pmin + ' min de pausa já descontados. ' : '') + 'Esqueceu de pausar? Corrija aqui.</span></div>' +
       '<div class="field"><label for="s-note">Nota (opcional)</label><textarea class="inp" id="s-note" data-i="sNote" placeholder="Como foi, o que doeu, o que mudar">' + esc(a.note || '') + '</textarea></div></section>';
     h += '<button class="btn pri block" data-a="sSave">' + I.check + 'Salvar treino</button><button class="btn ghost block" data-a="sBackToWork">Voltar ao treino</button>';
     return h;
   }
   function saveSession() {
     const a = A();
-    const meta = { start: a.start, end: new Date().toISOString(), srpe: a.srpe || null, note: a.note || '', ready: a.ready, hiit: a.hiit ? { rounds: a.hiit.rounds, done: !!a.hiitDone } : null };
+    const meta = { start: a.start, end: new Date().toISOString(), srpe: a.srpe || null, note: a.note || '', ready: a.ready, hiit: a.hiit ? { rounds: a.hiit.rounds, done: !!a.hiitDone } : null,
+      activeMin: a.durMin > 0 ? a.durMin : elapsedMs(a) / 60000, pausedMin: Math.round((a.pausedMs || 0) / 60000) };
     const rec = E.finishSession(S, a.plan, a.log, meta);
     if (a.hiitDone && S.settings.cog) S.cogUntil = Date.now() + 30 * 60000;
     S.active = null;
@@ -3087,8 +3351,8 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     if (rec.prs.length) h += '<section class="card"><h3>Recordes</h3><div class="list">' + rec.prs.map(p => '<div class="li">' + I.trophy.replace('<svg', '<svg class="ico" style="color:var(--ember)"') + '<div class="grow"><div class="t">' + esc(D.EX[p.exId].n) + '</div><div class="s">' + fmt(p.e1, 1) + ' kg estimados, antes ' + fmt(p.prev, 1) + '</div></div></div>').join('') + '</div></section>';
     const evs = rec.items.filter(i => i.eval);
     if (evs.length) h += '<section class="card"><h3>Próxima vez</h3><div>' + evs.map(i => {
-      const ac = i.eval.action, cls = ac === 'up' || ac === 'rung' || ac === 'reps' || ac === 'extend' ? 'up' : ac === 'down' ? 'down' : 'hold';
-      const icon = ac === 'up' || ac === 'rung' ? I.up : ac === 'reps' || ac === 'extend' ? I.trend : ac === 'down' ? I.down : I.eq;
+      const ac = i.eval.action, cls = ac === 'up' || ac === 'rung' || ac === 'reps' || ac === 'extend' ? 'up' : ac === 'down' || ac === 'rungdown' ? 'down' : 'hold';
+      const icon = ac === 'up' || ac === 'rung' ? I.up : ac === 'reps' || ac === 'extend' ? I.trend : ac === 'down' || ac === 'rungdown' ? I.down : I.eq;
       const alt = i.eval.alt ? '<button class="link" data-a="useAlt" data-key="' + esc(i.key) + '" data-ex="' + i.eval.alt + '">Trocar por ' + esc(D.EX[i.eval.alt].n) + '</button>' : '';
       return '<div class="sum-li"><span class="' + cls + '">' + icon + '</span><div class="stack" style="gap:2px"><b>' + esc(D.EX[i.exId].n) + '</b><span class="small muted">' + esc(i.eval.msg) + '</span>' + alt + '</div></div>';
     }).join('') + '</div></section>';
@@ -3236,7 +3500,17 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     sPain: el => { A().log[+el.dataset.f].pain = el.dataset.v === '1'; save(); renderSession(); },
     sSkipEx: el => { const a = A(), lg = a.log[+el.dataset.f]; lg.skip = true; a.pos = 0; a.rest = null; save(); if (!curStep()) finishLift(); else renderSession(true); },
     sSwap: el => swapSheet(+el.dataset.f),
-    sSwapDo: el => doSwap(+el.dataset.f, el.dataset.ex),
+    planAlt: el => openAlt(altCtxPlan(+el.dataset.n, el.dataset.w, +el.dataset.bi, +el.dataset.si)),
+    altPick: el => pickAlt(el.dataset.ex),
+    altRemember: () => { U.altRemember = !U.altRemember; sheetBody(altHTML(U.alt)); },
+    altHave: el => { el.dataset.k.split('+').forEach(k => { S.settings.equip[k] = true; }); save(); toast('Equipamento ligado em Ajustes.'); refreshAlt(); },
+    altReset: () => {
+      const c = U.alt; if (!c) return;
+      delete S.overrides[c.key];
+      const def = E.slotDefault(S, c.slot);
+      if (c.mode === 'session') { doSwap(c.f, def, false); return; }
+      save(); closeSheet(); setTimeout(() => { if (U.ws) sheetBody(workoutSheetHTML(U.ws.n, U.ws.wid)); }, 30);
+    },
     sEditKg: el => { const e = U.edit, a = A(), lg = a.log[e.f], ex = D.EX[lg.exId]; const o = E.stepOpt(ex, S, e.tot, +el.dataset.d); if (o) { e.tot = o.tot; e.kg = o.kg; e.impl = o.impl; } sheetBody(editSetHTML()); },
     sEditReps: el => { const e = U.edit, ex = D.EX[A().log[e.f].exId]; e.reps = Math.max(0, e.reps + (+el.dataset.d) * (ex.time ? 5 : 1)); sheetBody(editSetHTML()); },
     sEditEff: el => { U.edit.rir = +el.dataset.e; sheetBody(editSetHTML()); },
@@ -3244,9 +3518,14 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     sEditUndo: () => { const e = U.edit, s = A().log[e.f].sets[e.k]; s.done = false; s.rir = null; A().pos = 0; save(); closeSheet(); renderSession(); },
     sSrpe: el => { A().srpe = +el.dataset.v; save(); renderSession(); },
     sSave: () => saveSession(),
-    sBackToWork: () => { const a = A(); a.phase = 'work'; save(); renderSession(true); },
+    sBackToWork: () => { const a = A(); if (a.endAt) { a.pausedMs = (a.pausedMs || 0) + (Date.now() - a.endAt); a.endAt = null; } a.phase = a.hiit && !a.hiitDone && a.hiit.startAt == null ? 'hiit' : 'work'; save(); renderSession(true); },
+    sPause: () => {
+      const a = A(); if (!a || a.phase === 'summary') return;
+      if (a.pausedAt) { resumeCore(a); wake(true); } else { pauseCore(a); wake(false); }
+      save(true); renderSession();
+    },
     hiitStart: () => { const a = A(); ensureAudio(); a.hiit.startAt = Date.now() + 5000; lastHiit = ''; save(); renderFoot(); },
-    hiitSkip: () => { const a = A(); a.phase = 'summary'; a.hiitDone = !!(a.hiit && a.hiit.startAt && (Date.now() - a.hiit.startAt) / 1000 > (a.hiit.work + a.hiit.rest) * 2); save(); renderSession(true); },
+    hiitSkip: () => { const a = A(); toSummary(a); a.hiitDone = !!(a.hiit && a.hiit.startAt && (Date.now() - a.hiit.startAt) / 1000 > (a.hiit.work + a.hiit.rest) * 2); save(); renderSession(true); },
     resultsClose: () => { U.results = null; const el = $('#session'); if (!el.hidden) popOverlay(true); el.hidden = true; document.body.style.overflow = ''; go('hoje'); render(); }
   };
   function selectEl(el) { try { const r = document.createRange(); r.selectNodeContents(el); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado: copie manualmente.'); } catch (e) { /* nada */ } }
@@ -3271,25 +3550,24 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
   }
   function swapSheet(f) {
     const a = A(), lg = a.log[f];
-    let it = null; a.plan.blocks.forEach(items => items.forEach(x => { if (fidx(a.plan, a.plan.blocks.indexOf(items), items.indexOf(x)) === f) it = x; }));
     if (lg.sets.some(s => s.done)) { toast('Já há séries feitas neste exercício. Desfaça-as para trocar.'); return; }
-    const alts = E.alternatives(S, Object.assign({}, it, { exId: lg.exId }));
-    openSheet('<h2>Trocar ' + esc(D.EX[lg.exId].n) + '</h2><p class="muted small">Primeiro as variações do mesmo movimento, depois outros exercícios do mesmo grupo. A troca vale para os próximos treinos.</p><div class="list">' +
-      (alts.length ? alts.map(id => '<button class="li" data-a="sSwapDo" data-f="' + f + '" data-ex="' + id + '"><div class="grow"><div class="t">' + esc(D.EX[id].n) + '</div><div class="s">' + D.EX[id].impl.map(i => D.IMPL[i].toLowerCase()).join(' ou ') + (D.EX[id].ladder && D.EX[id].ladder === D.EX[lg.exId].ladder ? ', mesma escada' : '') + '</div></div>' + I.chevR.replace('<svg', '<svg class="chev"') + '</button>').join('') : '<p class="muted">Sem alternativas com o seu equipamento.</p>') + '</div>', 'Trocar exercício');
+    openAlt(altCtxSession(f));
   }
-  function doSwap(f, newId) {
+  function doSwap(f, newId, remember) {
     const a = A(), lg = a.log[f];
     let it = null;
     a.plan.blocks.forEach((items, b) => items.forEach((x, i) => { if (fidx(a.plan, b, i) === f) it = x; }));
-    const oldEx = D.EX[lg.exId], nex = D.EX[newId];
-    if (oldEx.ladder && nex.ladder === oldEx.ladder) { S.ladders[oldEx.ladder] = newId; delete S.overrides[it.key]; }
-    else S.overrides[it.key] = newId;
+    const nex = D.EX[newId];
+    if (!it || !nex) return;
+    if (remember) E.setChoice(S, it.key, it.slot, newId);
+    else if (nex.ladder) S.ladders[nex.ladder] = newId;
     it.exId = newId; lg.exId = newId;
-    if (nex.rr) it.reps = nex.rr.slice();
+    it.chosen = !!S.overrides[it.key];
+    it.reps = (nex.rr || it.slotReps || it.slot.r).slice();
     it.target = E.targetFor(S, it);
     lg.sets.forEach(s => { s.tot = it.target.opt ? it.target.opt.tot : 0; s.kg = it.target.opt ? it.target.opt.kg : 0; s.impl = it.target.opt ? it.target.opt.impl : nex.impl[0]; s.reps = it.target.reps; });
     if (!a.log.some(l => l.sets.some(x => x.done))) E.markSequential(S, a.plan);
-    save(); closeAllSheets(); renderSession(); toast('Trocado por ' + nex.n + '.');
+    save(); closeAllSheets(); renderSession(); toast(remember ? 'Trocado por ' + nex.n + '. O app lembra nos próximos treinos.' : 'Trocado por ' + nex.n + ', só hoje.');
   }
   async function exportData() {
     const txt = JSON.stringify(S);
@@ -3341,6 +3619,7 @@ pre.backup { background: var(--bg); border-radius: 12px; padding: 10px; max-heig
     else if (k === 'plateKg') { U.plateKg = parseFloat(String(el.value).replace(',', '.')) || 0; const opts = E.exOptions({ impl: [U.plateImpl] }, S); const near = opts.slice().sort((a, b) => Math.abs(a.tot - U.plateKg) - Math.abs(b.tot - U.plateKg)).slice(0, 5).sort((a, b) => a.tot - b.tot); $('#platelist').innerHTML = plateRows(near); }
     else if (k === 'ob') { U.ob[el.dataset.k] = el.value; }
     else if (k === 'sNote') { A().note = el.value; save(); }
+    else if (k === 'sDur') { const v = parseInt(el.value, 10); A().durMin = v > 0 && v <= 300 ? v : null; save(); }
   });
   document.addEventListener('change', e => {
     const el = e.target, c = el.dataset && el.dataset.c;
